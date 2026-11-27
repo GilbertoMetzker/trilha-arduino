@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Registro de 27 nov 2026. Ao abrir a Arduino IDE 2.3.11 pela primeira vez, ela baixou 4 pacotes da plataforma AVR (placa, compilador, gravador e ferramenta de upload por rede) e 10 bibliotecas (9 funcionais e 1 &quot;casca&quot; que as agrupa). Esta página diz o que cada um faz, agrupa por função, destaca o qu">
+<title>Pacotes instalados na primeira abertura da IDE 2.3.11 · Trilha Arduino</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="../index.html">← Trilha Arduino</a></p>
+<header class="top">
+  <div class="kicker">Referência</div>
+  <h1>Pacotes instalados na primeira abertura da IDE 2.3.11</h1>
+  <p class="lede">Registro de 27 nov 2026. Ao abrir a Arduino IDE 2.3.11 pela primeira vez, ela baixou 4 pacotes da plataforma AVR (placa, compilador, gravador e ferramenta de upload por rede) e 10 bibliotecas (9 funcionais e 1 "casca" que as agrupa). Esta página diz o que cada um faz, agrupa por função, destaca o que importa para a trilha e guarda as versões exatas para consulta.</p>
+</header>
+
+<nav class="idx multi" aria-label="Seções desta página">
+  <a href="#legenda-de-siglas">Legenda de siglas</a>
+  <a href="#relacao-instalada">Relação instalada</a>
+  <a href="#plataforma-e-ferramentas-itens-1-a-4">Plataforma e ferramentas (itens 1 a 4)</a>
+  <a href="#bibliotecas">Bibliotecas</a>
+  <a href="#o-que-nao-aparece-no-log">O que não aparece no log</a>
+  <a href="#onde-ficam-no-disco-windows">Onde ficam no disco (Windows)</a>
+  <a href="#como-ler-os-numeros-de-versao">Como ler os números de versão</a>
+  <a href="#fontes-e-ressalvas">Fontes e ressalvas</a>
+</nav>
+
+<main class="doc">
+<section id="legenda-de-siglas">
+<h2 id="legenda-de-siglas">Legenda de siglas</h2>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Sigla</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IDE</td>
+<td>Integrated Development Environment: o programa onde você escreve, compila e envia o código</td>
+</tr>
+<tr>
+<td>AVR</td>
+<td>Família de microcontroladores de 8 bits (Atmel, hoje Microchip) usada no UNO R3 (ATmega328P)</td>
+</tr>
+<tr>
+<td>GCC</td>
+<td>GNU Compiler Collection: o compilador. <code>avr-gcc</code> é a versão que gera código para AVR</td>
+</tr>
+<tr>
+<td>OTA</td>
+<td>Over-The-Air: envio de firmware pela rede, sem cabo USB</td>
+</tr>
+<tr>
+<td>SPI</td>
+<td>Serial Peripheral Interface: barramento serial de 4 fios (cartão SD, Ethernet e telas TFT usam)</td>
+</tr>
+<tr>
+<td>ISP</td>
+<td>In-System Programming: gravação do chip por pinos de programação, usando outro programador</td>
+</tr>
+<tr>
+<td>STK500v1</td>
+<td>Protocolo serial de gravação da Atmel; o bootloader do UNO fala essa língua</td>
+</tr>
+<tr>
+<td>HID</td>
+<td>Human Interface Device: classe USB de teclado, mouse e similares</td>
+</tr>
+<tr>
+<td>PWM</td>
+<td>Pulse-Width Modulation: modulação por largura de pulso</td>
+</tr>
+<tr>
+<td>TFT</td>
+<td>Thin-Film Transistor: tipo de tela LCD colorida</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="relacao-instalada">
+<h2 id="relacao-instalada">Relação instalada</h2>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Pacote</th>
+<th>Versão</th>
+<th>Tipo</th>
+<th>Em uma linha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>arduino:avr</code></td>
+<td>1.8.8</td>
+<td>Plataforma</td>
+<td>Core, placas AVR, bootloaders e 5 bibliotecas embutidas</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>arduino:avr-gcc</code></td>
+<td>7.3.0-atmel3.6.1-arduino7</td>
+<td>Ferramenta</td>
+<td>Compilador C/C++</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>arduino:avrdude</code></td>
+<td>8.0.0-arduino1</td>
+<td>Ferramenta</td>
+<td>Grava o programa no chip</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>arduino:arduinoOTA</code></td>
+<td>1.3.0</td>
+<td>Ferramenta</td>
+<td>Upload pela rede (OTA)</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>Ethernet</code></td>
+<td>2.0.2</td>
+<td>Biblioteca</td>
+<td>Rede cabeada (chips WIZnet)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>Firmata</code></td>
+<td>2.5.9</td>
+<td>Biblioteca</td>
+<td>PC controla os pinos pela serial</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>SD</code></td>
+<td>1.3.0</td>
+<td>Biblioteca</td>
+<td>Cartão SD</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>LiquidCrystal</code></td>
+<td>1.0.7</td>
+<td>Biblioteca</td>
+<td>LCD de texto HD44780</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>TFT</code></td>
+<td>1.0.6</td>
+<td>Biblioteca</td>
+<td>Tela TFT oficial (legada)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>Servo</code></td>
+<td>1.3.0</td>
+<td>Biblioteca</td>
+<td>Servomotores</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>Stepper</code></td>
+<td>1.1.3</td>
+<td>Biblioteca</td>
+<td>Motores de passo</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>Mouse</code></td>
+<td>1.0.1</td>
+<td>Biblioteca</td>
+<td>Mouse USB (USB nativo)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>Keyboard</code></td>
+<td>1.0.7</td>
+<td>Biblioteca</td>
+<td>Teclado USB (USB nativo)</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>Arduino_BuiltIn</code></td>
+<td>1.0.0</td>
+<td>Biblioteca</td>
+<td>"Casca" que instala as outras</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="plataforma-e-ferramentas-itens-1-a-4">
+<h2 id="plataforma-e-ferramentas-itens-1-a-4">Plataforma e ferramentas (itens 1 a 4)</h2>
+<p><strong><code>arduino:avr</code> 1.8.8</strong> é o pacote de placas "Arduino AVR Boards", o que faz a IDE entender o UNO R3. Traz o core (as funções <code>digitalWrite</code>, <code>analogRead</code>, <code>millis</code>, <code>Serial</code> e companhia), a lista de placas (<code>boards.txt</code>), as pinagens, os bootloaders e a "receita" de compilar e gravar (<code>platform.txt</code>). Também carrega <strong>5 bibliotecas dentro de si</strong>: EEPROM, HID, SoftwareSerial, SPI e Wire. Por isso elas não aparecem como pacotes separados no log. A versão 1.8.8 saiu em 21 mai 2026; a anterior, 1.8.7, em jan 2026, e a 1.8.6 em nov 2022. É o core clássico de 8 bits: UNO R4, ESP32 e ESP8266 usam outros pacotes de placa, instalados à parte no Gerenciador de Placas.</p>
+<p><strong><code>avr-gcc</code> 7.3.0-atmel3.6.1-arduino7</strong> é o compilador. Leitura da versão: <code>7.3.0</code> é o GCC 7.3; <code>atmel3.6.1</code> é a base de ferramentas da Atmel/Microchip; <code>arduino7</code> é a revisão do empacotamento da Arduino (essa última leitura é minha, pelo padrão dos nomes). Essa versão entrou junto com o core AVR 1.8.3, então é um compilador relativamente antigo (GCC 7 é de 2017), o que limita o C++ moderno. Pelo que conheço do <code>platform.txt</code>, o padrão da plataforma é <code>gnu++11</code>; para conferir, ligue <em>Arquivo → Preferências → Show verbose output during compile</em> e olhe a linha de comando do compilador.</p>
+<p><strong><code>avrdude</code> 8.0.0-arduino1</strong> é o gravador. No UNO ele conversa com o bootloader (Optiboot) usando o protocolo STK500v1, que o avrdude chama de programador <code>arduino</code>. Também grava por programador ISP, usado em <em>Gravar bootloader</em> e <em>Carregar usando programador</em>. A série 8.0 é um salto grande: pacotes anteriores da Arduino vinham na série 6.3. Se um upload falhar de forma estranha, a versão do avrdude é um dos primeiros suspeitos, e a mensagem completa aparece ligando <em>Show verbose output during upload</em>.</p>
+<p><strong><code>arduinoOTA</code> 1.3.0</strong> é a ferramenta de upload pela rede. Está aqui porque a definição do UNO declara essa ferramenta para o caso de a porta de upload ser de rede. No UNO R3 com cabo USB você não vai usá-la; só ganha sentido com placa de rede e bootloader preparado para OTA.</p>
+</section>
+<section id="bibliotecas">
+<h2 id="bibliotecas">Bibliotecas</h2>
+<p>Na IDE 1.x elas vinham dentro do instalador; na 2.x ficam como bibliotecas comuns, gerenciáveis pelo Gerenciador de Bibliotecas, e o <code>Arduino_BuiltIn</code> (item 14) existe só para instalá-las. No log, as nove aparecem antes dele, o que é compatível com serem as dependências dele (isso é leitura minha do log; a página da biblioteca não lista as dependências).</p>
+<h3 id="ligadas-ao-seu-inventario">Ligadas ao seu inventário</h3>
+<ul>
+<li><strong><code>SD</code> 1.3.0</strong> lê e escreve em cartão SD (sistema de arquivos FAT) pelo barramento SPI. É a base do registrador de dados (datalogger) da trilha, e a biblioteca traz o exemplo <em>Datalogger</em>. Cuidados: no UNO ela ocupa uma fatia grande dos 2 kB de RAM (de memória, a conferir medindo com <code>avr-size</code>), e no shield W5500 da RoboCore o microSD <strong>compartilha o SPI</strong> com o chip Ethernet (CS do SD no D4, CS do W5500 no D10): só um pode estar ativo por vez.</li>
+<li><strong><code>LiquidCrystal</code> 1.0.7</strong> comanda LCDs com controlador HD44780 em interface paralela, que é exatamente o seu LCD 16×2 sem adaptador I2C. Em 4 bits ele pede 6 linhas, e é esse aperto de pinos que o inventário já registra.</li>
+<li><strong><code>Ethernet</code> 2.0.2</strong> é a pilha de rede do shield W5500. Suporta a família WIZnet W5100/W5200/W5500, e a RoboCore recomenda essa biblioteca nativa em vez da própria. Os relatos do inventário (sem reconexão automática após queda de rede, reset por watchdog não reinicia o shield) valem também aqui.</li>
+<li><strong><code>Servo</code> 1.3.0</strong> controla servomotores por PWM gerado por timer; no UNO R3 chega a 12 servos. Cuidado de memória, a conferir: no UNO ela ocupa o Timer1 e desativa o <code>analogWrite()</code> nos pinos 9 e 10. Nada no plano atual usa servo, mas o efeito sobre timers é bom exemplo para o módulo de arquitetura.</li>
+</ul>
+<h3 id="para-usar-com-o-pc">Para usar com o PC</h3>
+<ul>
+<li><strong><code>Firmata</code> 2.5.9</strong> é um protocolo serial padronizado: com o sketch <em>StandardFirmata</em> gravado, programas no computador (Python com <code>pyfirmata</code>, Processing e outros) leem e escrevem os pinos como se a placa fosse uma interface de E/S. É prático para testes rápidos e combina com o plano de Python, mas a lógica passa a rodar no PC e o tempo real se perde.</li>
+</ul>
+<h3 id="instaladas-mas-inertes-ou-sem-uso-imediato">Instaladas, mas inertes ou sem uso imediato</h3>
+<ul>
+<li><strong><code>Mouse</code> 1.0.1 e <code>Keyboard</code> 1.0.7</strong> fazem a placa se passar por mouse e teclado USB. Só funcionam em placas com USB nativo (Leonardo, Micro, Due, Zero, MKR, UNO R4). No UNO R3 o ATmega328P não tem USB: quem fala USB é o ATmega16U2, que só faz a ponte serial. Ficam instaladas e não servem para a sua placa.</li>
+<li><strong><code>TFT</code> 1.0.6</strong> desenha texto, imagens e formas na tela TFT oficial da Arduino, via SPI. É uma biblioteca legada; para telas atuais, usam-se outras (família Adafruit GFX e similares). Não há tela TFT no inventário.</li>
+<li><strong><code>Stepper</code> 1.1.3</strong> gira motores de passo através de ponte H ou driver, com <code>step()</code> bloqueante (o programa fica preso até o movimento terminar; de memória). Sem uso no plano atual.</li>
+</ul>
+<h3 id="a-casca">A casca</h3>
+<ul>
+<li><strong><code>Arduino_BuiltIn</code> 1.0.0</strong> é uma "biblioteca casca": não tem código útil, só a função de instalar as bibliotecas padrão que antes vinham com a IDE. Se alguma delas sumir da sua máquina, reinstalar essa biblioteca é o caminho curto.</li>
+</ul>
+</section>
+<section id="o-que-nao-aparece-no-log">
+<h2 id="o-que-nao-aparece-no-log">O que não aparece no log</h2>
+<ul>
+<li><strong>EEPROM, HID, SoftwareSerial, SPI e Wire</strong>: estão dentro da plataforma <code>arduino:avr</code> (item 1), não como pacotes soltos.</li>
+<li><strong>ESP32 e ESP-01 (ESP8266)</strong>: precisam de pacotes de placa próprios, instalados à parte no Gerenciador de Placas.</li>
+<li><strong>UNO R4</strong>: também usa outro pacote de placa.</li>
+</ul>
+</section>
+<section id="onde-ficam-no-disco-windows">
+<h2 id="onde-ficam-no-disco-windows">Onde ficam no disco (Windows)</h2>
+<ul>
+<li>Plataforma e ferramentas: <code>C:\Users\&lt;usuário&gt;\AppData\Local\Arduino15\packages\arduino\</code>, com <code>hardware\avr\1.8.8</code> e <code>tools\&lt;ferramenta&gt;\&lt;versão&gt;</code>.</li>
+<li>Bibliotecas: na pasta do sketchbook, por padrão <code>Documentos\Arduino\libraries</code>. O local exato está em <em>Arquivo → Preferências → Local do sketchbook</em>.</li>
+</ul>
+</section>
+<section id="como-ler-os-numeros-de-versao">
+<h2 id="como-ler-os-numeros-de-versao">Como ler os números de versão</h2>
+<ul>
+<li><code>pacote@X.Y.Z</code> é o formato do log da IDE. As ferramentas da Arduino ganham sufixo <code>-arduinoN</code>, que marca a revisão do empacotamento deles em cima da versão original do programa.</li>
+</ul>
+</section>
+<section id="fontes-e-ressalvas">
+<h2 id="fontes-e-ressalvas">Fontes e ressalvas</h2>
+<ul>
+<li><a href="https://reference.arduino.cc/reference/en/libraries/arduino_builtin">Arduino_BuiltIn na referência da Arduino</a>: finalidade da biblioteca casca (consultada em 27 nov 2026).</li>
+<li><a href="https://releasealert.dev/github/arduino/ArduinoCore-avr">Lançamentos do ArduinoCore-avr, via releasealert</a>: datas das versões 1.8.6, 1.8.7 e 1.8.8 do core AVR (consultada em 27 nov 2026).</li>
+<li><a href="https://www.github.com/arduino/Arduino/releases">Notas das versões 1.8.x da IDE no GitHub</a>: entrada do avr-gcc 7.3.0-atmel3.6.1-arduino7 com o core AVR 1.8.3.</li>
+<li><a href="https://man.archlinux.org/man/avrdude.1.en">Manual do avrdude</a>: programador <code>arduino</code> para UNO R3 e Optiboot.</li>
+<li><a href="https://wiki-content.arduino.cc/en/Tutorial/LibraryExamples">Exemplos das bibliotecas na documentação da Arduino</a>: exemplo <em>Datalogger</em> da biblioteca SD.</li>
+</ul>
+<p>Consultado nas páginas acima: a finalidade do <code>Arduino_BuiltIn</code>, as datas do core AVR, a origem do avr-gcc e o programador <code>arduino</code> do avrdude. <strong>Vem do meu conhecimento e deve ser conferido antes de tratar como definitivo</strong>: o que cada biblioteca faz em detalhe, o efeito do <code>Servo</code> nos pinos 9 e 10, o consumo de RAM da <code>SD</code>, o padrão <code>gnu++11</code> do compilador, a lista de dependências do <code>Arduino_BuiltIn</code>, a ausência de USB nativo no UNO R3 e as pastas do Windows. Nada foi testado na sua máquina.</p>
+</section>
+</main>
+
+<footer class="pagefoot">
+  <a href="../index.html">← Voltar à página principal</a>
+  <button class="theme" id="theme" type="button">Alternar tema</button>
+</footer>
+</div>
+<script>
+(function(){
+  document.getElementById("theme").addEventListener("click",function(){
+    var r=document.documentElement;
+    var dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+    r.setAttribute("data-theme",dark?"light":"dark");
+  });
+  var nav=document.querySelector("nav.idx");
+  function navH(){document.documentElement.style.setProperty("--navh",(nav.offsetHeight+8)+"px")}
+  navH();addEventListener("resize",navH);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(navH);
+  [].slice.call(document.querySelectorAll(".doc pre")).forEach(function(pre){
+    var b=document.createElement("button");
+    b.type="button";b.className="copy";b.textContent="Copiar";
+    b.addEventListener("click",function(){
+      var t=pre.querySelector("code").innerText;
+      function ok(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar"},1500)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}
+    });
+    pre.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
