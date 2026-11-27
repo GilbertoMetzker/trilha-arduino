@@ -9,18 +9,25 @@ A página principal (`index.html`) reúne:
 - comparativo 2021 × 2026;
 - recomendações (aprender primeiro, pode esperar, só com projeto);
 - roadmap de 10 módulos, com marcação de progresso salva no navegador;
+- material do estudo (inventário e aulas dos módulos), com links para os arquivos;
 - fontes.
 
 ## Ver online
 
-Publicado com GitHub Pages: `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`
+Publicado com GitHub Pages: <https://gilbertometzker.github.io/trilha-arduino/>
 
-## Estrutura prevista
+## Estrutura
 
 ```
 index.html      página de orientação
 README.md       este arquivo
-modulos/        resumos de cada módulo
+inventario.md   material disponível e plano revisado
+modulos/        aulas e experimentos de cada módulo (modulo-01.md, ...)
+```
+
+Pastas previstas, ainda não criadas:
+
+```
 sketches/       código dos experimentos e projetos
 diagramas/      esquemas, fluxogramas, capturas de bancada
 notas/          anotações e medições
