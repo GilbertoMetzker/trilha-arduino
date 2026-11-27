@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Proposto em 13 out 2026 · Duração estimada: 2 a 3 sessões · Placa: Arduino UNO R3 (ATmega328P)">
+<title>Módulo 1: retomada e ADC com referência · Trilha Arduino</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="../index.html">← Trilha Arduino</a></p>
+<header class="top">
+  <div class="kicker">Módulo 1</div>
+  <h1>Módulo 1: retomada e ADC com referência</h1>
+  <p class="lede">Proposto em 13 out 2026 · Duração estimada: 2 a 3 sessões · Placa: Arduino UNO R3 (ATmega328P)</p>
+</header>
+
+<nav class="idx" aria-label="Seções desta página">
+  <a href="#objetivos">Objetivos</a>
+  <a href="#material">Material</a>
+  <a href="#parte-0-diagnostico-de-cc">Parte 0: diagnóstico de C/C++</a>
+  <a href="#parte-1-teoria">Parte 1: teoria</a>
+  <a href="#parte-2-preparacao">Parte 2: preparação</a>
+  <a href="#experimento-a-vcc-real-a-partir-do-bandgap">Experimento A: Vcc real a partir…</a>
+  <a href="#experimento-b-curva-de-transferencia-com-a-fonte">Experimento B: curva de transferê…</a>
+  <a href="#experimento-c-ruido-e-media">Experimento C: ruído e média</a>
+  <a href="#experimento-d-tempo-de-conversao-no-osciloscopio">Experimento D: tempo de conversão…</a>
+  <a href="#experimento-e-testador-v0-pilha-aa">Experimento E: testador v0 (pilha…</a>
+  <a href="#experimento-f-opcional-segunda-opiniao-com-o-ni-usb-6001">Experimento F (opcional): segunda…</a>
+  <a href="#entrega">Entrega</a>
+  <a href="#avaliacao">Avaliação</a>
+  <a href="#resumo-de-continuidade">Resumo de continuidade</a>
+  <a href="#fontes-e-ressalvas">Fontes e ressalvas</a>
+</nav>
+
+<main class="doc">
+<section id="objetivos">
+<h2 id="objetivos">Objetivos</h2>
+<p>Ao final você deve conseguir:</p>
+<ol>
+<li>Ter o ambiente funcionando (Arduino IDE 2.3.10, UNO R3, monitor serial).</li>
+<li>Explicar como o ADC do ATmega328P converte tensão em contagens e o que limita a exatidão.</li>
+<li>Medir o erro de ganho e de offset do ADC contra uma referência, <strong>declarando a incerteza dessa referência</strong>.</li>
+<li>Medir o tempo de conversão no osciloscópio e o ruído em LSB.</li>
+<li>Ler uma pilha AA com o ADC (testador v0).</li>
+</ol>
+</section>
+<section id="material">
+<h2 id="material">Material</h2>
+<p>UNO R3 e cabo USB · Fluke 107 · fonte 0 a 30 V · osciloscópio · mini protoboard · 1 resistor de 1 kΩ · 2 resistores iguais de cerca de 10 kΩ · potenciômetro · capacitor de 100 nF · 1 pilha AA alcalina nova e 1 usada · jumpers · planilha (Google Sheets). Opcional (Experimento F): NI USB-6001 com o driver NI-DAQmx instalado.</p>
+</section>
+<section id="parte-0-diagnostico-de-cc">
+<h2 id="parte-0-diagnostico-de-cc">Parte 0: diagnóstico de C/C++</h2>
+<p>Responda no chat. Serve para eu ajustar o Módulo 2.</p>
+<ol>
+<li>Quantos bytes tem um <code>int</code> no UNO R3 e no ESP32? O que acontece com <code>int mv = raw * 5000 / 1024;</code> no UNO?</li>
+<li>Por que <code>if (millis() - t0 &gt;= 1000)</code> é correto e <code>if (millis() &gt;= t0 + 1000)</code> falha depois de cerca de 49,7 dias?</li>
+<li>Quando uma variável precisa ser <code>volatile</code>? Dê um exemplo em microcontrolador.</li>
+<li>O que faz <code>F("texto")</code> e por que isso importa com 2 kB de SRAM?</li>
+<li>Qual a diferença prática entre <code>#define LIMITE 100</code> e <code>const uint8_t LIMITE = 100;</code>?</li>
+<li>Por que <code>raw * (5 / 1024)</code> dá zero?</li>
+</ol>
+</section>
+<section id="parte-1-teoria">
+<h2 id="parte-1-teoria">Parte 1: teoria</h2>
+<h3 id="11-o-que-o-adc-faz">1.1 O que o ADC faz</h3>
+<p>O ADC do ATmega328P é de <strong>aproximações sucessivas, com 10 bits</strong> e um multiplexador de 6 canais (A0 a A5 no UNO). A relação entre tensão e contagem, segundo o datasheet, é:</p>
+<p><code>ADC = Vin × 1024 / Vref</code></p>
+<p>Portanto <code>Vin = ADC × Vref / 1024</code>. Divide-se por <strong>1024</strong>, e não por 1023. O maior código (1023) corresponde a <code>Vref − 1 LSB</code>.</p>
+<p>O tamanho de 1 LSB é <code>Vref / 1024</code>:</p>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Referência</th>
+<th>Vref</th>
+<th>1 LSB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DEFAULT</code> (AVcc, ligado ao Vcc da placa)</td>
+<td>cerca de 5 V, varia com a USB</td>
+<td>cerca de 4,88 mV</td>
+</tr>
+<tr>
+<td><code>INTERNAL</code> (bandgap)</td>
+<td>cerca de 1,1 V nominal</td>
+<td>cerca de 1,07 mV</td>
+</tr>
+<tr>
+<td><code>EXTERNAL</code> (pino AREF)</td>
+<td>a tensão que você aplicar</td>
+<td><code>Vref / 1024</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>O ponto prático: com <code>DEFAULT</code>, a referência <strong>é</strong> o Vcc da placa. Se a USB estiver em 4,72 V e você supuser 5,00 V, o erro de leitura é de cerca de +5,9 %, e o ADC não tem como saber disso.</p>
+<h3 id="12-tempo-de-conversao">1.2 Tempo de conversão</h3>
+<p>O clock do ADC no Arduino é 16 MHz / 128 = 125 kHz, e uma conversão leva 13 ciclos de ADC: 13 × 8 µs = <strong>104 µs</strong>. Com o código em torno, <code>analogRead</code> leva pouco mais, na casa de 110 a 120 µs, e a documentação do Arduino fala em cerca de 10 000 leituras por segundo.</p>
+<h3 id="13-fontes-de-erro">1.3 Fontes de erro</h3>
+<ul>
+<li><strong>Referência:</strong> o Vcc varia e o bandgap tem tolerância.</li>
+<li><strong>Offset e ganho:</strong> desvios lineares, corrigíveis por calibração.</li>
+<li><strong>Não linearidade (INL):</strong> curva que não é reta. Não corrigível com dois pontos.</li>
+<li><strong>Ruído:</strong> flutua em torno de 1 LSB ou mais.</li>
+<li><strong>Impedância da fonte:</strong> o datasheet recomenda fonte de até cerca de 10 kΩ. Acima disso o capacitor de amostragem não carrega.</li>
+<li><strong>Troca de canal:</strong> a primeira leitura após trocar de canal pode vir contaminada pelo canal anterior. Por isso se descarta a primeira.</li>
+</ul>
+<p>Valores de exatidão (por exemplo, "±2 LSB") devem ser conferidos na tabela de características do ADC no datasheet do ATmega328P. Eles não foram verificados nesta sessão.</p>
+<h3 id="14-incerteza-da-referencia">1.4 Incerteza da referência</h3>
+<p>Calibrar um instrumento contra outro só vale se o de referência for <strong>bem melhor</strong> que o calibrado (regra comum: pelo menos 4 vezes). A exatidão de um multímetro de mão é especificada como <code>±(x % da leitura + n contagens)</code>. Procure a tabela de exatidão em tensão CC no manual do seu Fluke 107.</p>
+<p>Faça a conta para 5 V. Se a incerteza do Fluke ficar na ordem do LSB do ADC ou acima, a conclusão correta é que você só consegue <strong>separar erros maiores que essa incerteza</strong>: o erro de Vcc, o ganho e o offset grosseiros. O resto vira ruído de medição.</p>
+</section>
+<section id="parte-2-preparacao">
+<h2 id="parte-2-preparacao">Parte 2: preparação</h2>
+<ol>
+<li>IDE 2.3.10 → <em>Tools → Board → Arduino AVR Boards → Arduino Uno</em>, escolher a porta e abrir o monitor serial em <strong>115200</strong>.</li>
+<li>Fonte: antes de ligar qualquer coisa, ajuste a tensão em 0 V e o <strong>limite de corrente em cerca de 20 mA</strong> (curto nos terminais com os cabos, gire o limite, retire o curto).</li>
+<li>Nunca aplique em A0 mais que Vcc + 0,5 V nem menos que −0,5 V. O resistor de 1 kΩ em série com o pino limita a corrente se algo sair do previsto.</li>
+<li>O terra da fonte (negativo) deve ficar ligado ao GND do UNO.</li>
+</ol>
+</section>
+<section id="experimento-a-vcc-real-a-partir-do-bandgap">
+<h2 id="experimento-a-vcc-real-a-partir-do-bandgap">Experimento A: Vcc real a partir do bandgap</h2>
+<p>Mede o bandgap interno (cerca de 1,1 V nominal) usando AVcc como referência. Como a conta é <code>ADC = Vbg × 1024 / Vcc</code>, resulta <code>Vcc = Vbg × 1024 / ADC</code>.</p>
+<pre><code class="language-cpp">// Experimento A: Vcc estimado pelo bandgap interno
+// K = 1,100 V x 1024 x 1000. Ajustar na calibração.
+const long BANDGAP_K = 1126400L;
+
+uint16_t readBandgapRaw() {
+  ADMUX = _BV(REFS0) | _BV(MUX3) | _BV(MUX2) | _BV(MUX1); // AVcc como ref, canal 1,1 V
+  delay(2);                                               // o bandgap precisa estabilizar
+  uint32_t acc = 0;
+  for (uint8_t i = 0; i &lt; 16; i++) {
+    ADCSRA |= _BV(ADSC);
+    while (bit_is_set(ADCSRA, ADSC));
+    acc += ADC;
+  }
+  return acc / 16;
+}
+
+void setup() { Serial.begin(115200); }
+
+void loop() {
+  uint16_t raw = readBandgapRaw();
+  long vcc_mV = BANDGAP_K / raw;
+  Serial.print(F(&quot;raw_bandgap=&quot;));
+  Serial.print(raw);
+  Serial.print(F(&quot;  Vcc_estimado(mV)=&quot;));
+  Serial.println(vcc_mV);
+  delay(1000);
+}
+</code></pre>
+<p>Procedimento:</p>
+<ol>
+<li>Carregue o sketch e anote <code>raw_bandgap</code> (use um valor estável).</li>
+<li>Com o Fluke, meça a tensão entre o pino 5V e o GND da placa. Anote em mV.</li>
+<li>Calibre: <code>K_novo = Vcc_Fluke(mV) × raw_bandgap</code>. Troque <code>BANDGAP_K</code> por esse valor.</li>
+<li>Conecte o UNO a outra porta USB (ou a um hub) e compare a variação do Vcc.</li>
+</ol>
+<p><strong>Pergunta:</strong> o Vcc estimado antes e depois da calibração concorda com o Fluke dentro da incerteza dele?</p>
+</section>
+<section id="experimento-b-curva-de-transferencia-com-a-fonte">
+<h2 id="experimento-b-curva-de-transferencia-com-a-fonte">Experimento B: curva de transferência com a fonte</h2>
+<pre><code class="language-cpp">// Leitura média de A0 (AVcc como referência), contagens brutas
+uint16_t readAvg(uint8_t pin, uint8_t n) {
+  analogRead(pin);                       // descarta a primeira leitura
+  uint32_t acc = 0;
+  for (uint8_t i = 0; i &lt; n; i++) acc += analogRead(pin);
+  return (acc + n / 2) / n;
+}
+
+void setup() { Serial.begin(115200); }
+
+void loop() {
+  Serial.println(readAvg(A0, 64));
+  delay(500);
+}
+</code></pre>
+<p>Ligação: fonte (+) → resistor de 1 kΩ → A0; fonte (−) → GND. O Fluke fica entre A0 e GND, na faixa que der mais dígitos.</p>
+<p>Pontos de tensão: 0,00 · 0,25 · 0,50 · 1,00 · 1,50 · 2,00 · 2,50 · 3,00 · 3,50 · 4,00 · 4,50 V. Não suba acima de uns 4,6 V.</p>
+<p>Para cada ponto, anote na planilha: V_Fluke (mV) e a contagem média lida no serial.</p>
+<p>Na planilha:</p>
+<ol>
+<li>Faça o gráfico V_Fluke × contagem e ajuste uma reta: <code>=SLOPE(V_Fluke; contagem)</code> e <code>=INTERCEPT(V_Fluke; contagem)</code>.</li>
+<li>O ideal é inclinação = Vcc/1024 (cerca de 4,88 mV por contagem) e intercepto próximo de zero.</li>
+<li><strong>Vref efetivo</strong> = inclinação × 1024. Compare com o Vcc do Experimento A e com o Fluke no pino 5V.</li>
+<li>Calcule o erro de cada ponto em mV e em LSB, e verifique se existe curvatura (INL).</li>
+<li>Compare cada erro com a incerteza do Fluke da seção 1.4.</li>
+</ol>
+</section>
+<section id="experimento-c-ruido-e-media">
+<h2 id="experimento-c-ruido-e-media">Experimento C: ruído e média</h2>
+<p>Aplique em A0 uma tensão estável (por exemplo, o cursor do potenciômetro ligado a 5 V e GND, ou um divisor de dois resistores iguais, cerca de 2,5 V).</p>
+<pre><code class="language-cpp">const uint16_t N = 1000;
+
+void setup() {
+  Serial.begin(115200);
+  analogRead(A0);                        // descarta a primeira leitura
+  Serial.println(F(&quot;n,raw&quot;));
+  for (uint16_t i = 0; i &lt; N; i++) {
+    Serial.print(i);
+    Serial.print(',');
+    Serial.println(analogRead(A0));
+    delay(10);
+  }
+  Serial.println(F(&quot;fim&quot;));
+}
+
+void loop() {}
+</code></pre>
+<ol>
+<li>Copie as 1000 linhas para a planilha. Calcule média, <code>STDEV</code> e a amplitude (máximo menos mínimo), tudo em LSB.</li>
+<li>Repita com um capacitor de 100 nF entre A0 e GND. Mudou?</li>
+<li>Repita trocando <code>analogRead(A0)</code> por <code>readAvg(A0, 16)</code>. Se o ruído for branco, o desvio-padrão deve cair cerca de 4 vezes (raiz de 16). Confira se foi isso.</li>
+<li>No osciloscópio, com acoplamento CC, veja o nó A0. O ruído do próprio osciloscópio portátil pode ser maior que o do ADC. Anote o que você consegue enxergar.</li>
+</ol>
+</section>
+<section id="experimento-d-tempo-de-conversao-no-osciloscopio">
+<h2 id="experimento-d-tempo-de-conversao-no-osciloscopio">Experimento D: tempo de conversão no osciloscópio</h2>
+<pre><code class="language-cpp">void setup() { DDRB |= _BV(DDB0); }       // pino digital 8 como saída
+
+void loop() {
+  PORTB |= _BV(PORTB0);                   // pino 8 em alto
+  (void)analogRead(A0);
+  PORTB &amp;= ~_BV(PORTB0);                  // pino 8 em baixo
+  delay(1);
+}
+</code></pre>
+<ol>
+<li>Ligue a ponta do osciloscópio no pino 8 e a garra no GND.</li>
+<li>Meça a largura do pulso em alto. Esperado na faixa de 110 a 120 µs: 104 µs de conversão mais o código da biblioteca.</li>
+<li>Compare com a teoria da seção 1.2. Se der diferente, descubra por quê.</li>
+</ol>
+</section>
+<section id="experimento-e-testador-v0-pilha-aa">
+<h2 id="experimento-e-testador-v0-pilha-aa">Experimento E: testador v0 (pilha AA)</h2>
+<p>Use este sketch <strong>depois</strong> da calibração do Experimento A. Ele combina as duas funções.</p>
+<pre><code class="language-cpp">const long BANDGAP_K = 1126400L;          // trocar pelo valor calibrado
+
+uint16_t readBandgapRaw() {
+  ADMUX = _BV(REFS0) | _BV(MUX3) | _BV(MUX2) | _BV(MUX1);
+  delay(2);
+  uint32_t acc = 0;
+  for (uint8_t i = 0; i &lt; 16; i++) {
+    ADCSRA |= _BV(ADSC);
+    while (bit_is_set(ADCSRA, ADSC));
+    acc += ADC;
+  }
+  return acc / 16;
+}
+
+uint16_t readAvg(uint8_t pin, uint8_t n) {
+  analogRead(pin);
+  uint32_t acc = 0;
+  for (uint8_t i = 0; i &lt; n; i++) acc += analogRead(pin);
+  return (acc + n / 2) / n;
+}
+
+void setup() { Serial.begin(115200); }
+
+void loop() {
+  long vcc_mV = BANDGAP_K / readBandgapRaw();
+  uint16_t raw = readAvg(A0, 64);
+  long v_mV = (long)raw * vcc_mV / 1024;  // long evita estouro de 16 bits
+  Serial.print(F(&quot;Vpilha(mV)=&quot;));
+  Serial.println(v_mV);
+  delay(500);
+}
+</code></pre>
+<p>Cuidados:</p>
+<ol>
+<li>Antes de conectar a pilha ao UNO, <strong>confira a polaridade com o Fluke</strong>.</li>
+<li>Pilha AA entre A0 (+) e GND (−). Só alcalina, NiMH ou CR2032. Nada de íon-lítio.</li>
+<li>Compare a leitura do UNO com a do Fluke para uma pilha nova e uma usada.</li>
+<li>A tensão em vazio de uma alcalina é um indicador ruim da carga que resta, porque cai pouco até o fim. Por isso o Módulo 2 vai medir sob carga.</li>
+</ol>
+</section>
+<section id="experimento-f-opcional-segunda-opiniao-com-o-ni-usb-6001">
+<h2 id="experimento-f-opcional-segunda-opiniao-com-o-ni-usb-6001">Experimento F (opcional): segunda opinião com o NI USB-6001</h2>
+<p>O USB-6001 tem 8 entradas analógicas de 14 bits, até 20 kS/s e faixa de ±10 V. Pela página do produto na NI (consultada em 14 out 2026), a <strong>exatidão absoluta da entrada analógica é de 26 mV</strong>. O LSB dele em ±10 V é de cerca de 1,2 mV (20 V / 2^14), muito mais fino que a exatidão. <strong>Resolução não é exatidão.</strong></p>
+<ol>
+<li>Instale o driver NI-DAQmx (baixado no site da NI) no computador e conecte o USB-6001. Seu computador é Windows 10, que saiu do suporte da Microsoft em 14 out 2025. A página de download (consultada em 15 out 2026) dá a 2026 Q3 como a versão mais recente, mas não informa quais versões do Windows ela aceita. Abra o <em>Readme</em> da versão antes de instalar e confira se o Windows 10 consta. A mesma página traz um aviso para quem usa versões 2026 Q2 ou anteriores (ni.com/ni-pal-update); leia-o.</li>
+<li>Abra o NI MAX, localize o dispositivo e use o painel de teste da entrada analógica (<em>Test Panels → Analog Input</em>) para ler a tensão em <code>ai0</code>.</li>
+<li>Repita os pontos de 0 a 4,5 V do Experimento B, lendo o mesmo ponto com o Fluke, com o ADC do UNO e com o USB-6001. Ligue o GND do USB-6001 ao GND do circuito e use só tensões dentro de ±10 V (neste experimento, no máximo 4,6 V). Confira a impedância de entrada do USB-6001 na folha de dados, para saber se ela altera o ponto medido.</li>
+<li>Na planilha, coloque as três leituras lado a lado e calcule as diferenças duas a duas.</li>
+</ol>
+<p>O UNO e o USB-6001 se alimentam pela USB do mesmo computador, e a página não lista isolação no USB-6001. Trate os terras como ligados.</p>
+<p><strong>Pergunta:</strong> as diferenças ficam dentro das incertezas somadas? Se um aparelho discorda dos outros dois além do esperado, qual deles você suspeita primeiro e por quê?</p>
+</section>
+<section id="entrega">
+<h2 id="entrega">Entrega</h2>
+<p>Uma planilha com:</p>
+<ol>
+<li>A tabela do Experimento B, o gráfico, a reta ajustada e o Vref efetivo.</li>
+<li>Os resultados do Experimento C (média, desvio-padrão, amplitude, com e sem capacitor, com e sem média).</li>
+<li>A largura do pulso do Experimento D.</li>
+<li>A tabela do Experimento E (pilha nova e usada, UNO e Fluke).</li>
+<li>Um parágrafo dizendo o quanto você confia no ADC do seu UNO e por quê, incluindo a incerteza do Fluke.</li>
+<li>(Opcional) A tabela do Experimento F, com as três leituras e as diferenças.</li>
+</ol>
+</section>
+<section id="avaliacao">
+<h2 id="avaliacao">Avaliação</h2>
+<ol>
+<li>Calcule o LSB para Vref = 5,00 V e para Vref = 1,1 V.</li>
+<li>Se o Vcc real é 4,72 V e o código supõe 5,00 V, qual o erro percentual na tensão calculada?</li>
+<li>Por que o Fluke 107 sozinho não valida o ADC a ±1 LSB?</li>
+<li>Por que descartar a primeira leitura após trocar de canal?</li>
+<li>Qual o tempo esperado de uma conversão no Arduino e de onde ele vem?</li>
+<li>Qual a diferença entre resolução e exatidão? Use o USB-6001 (14 bits, exatidão de 26 mV) como exemplo.</li>
+</ol>
+</section>
+<section id="resumo-de-continuidade">
+<h2 id="resumo-de-continuidade">Resumo de continuidade</h2>
+<ul>
+<li><strong>Hardware:</strong> dois UNO R3 (ATmega328P), ESP32, Fluke 107, fonte 0 a 30 V, osciloscópio de 2 canais não isolados, NI USB-6001, shield Ethernet W5500 (RoboCore), 4 sondas DS18B20, 4 resistores de 330 Ω / 50 W. Inventário completo em <code>inventario.md</code>.</li>
+<li><strong>Decisões:</strong> projeto-fio-condutor (testador de pilhas → registrador T e I → registrador da churrasqueira). Íon-lítio só com medida de tensão em vazio.</li>
+<li><strong>Pendências do inventário:</strong> tipo da churrasqueira, limite do termopar, variante dos módulos de corrente, ZS-042.</li>
+<li><strong>Próximo:</strong> Módulo 2, com C++ aplicado e o testador sob carga, ajustado pelo diagnóstico da Parte 0.</li>
+</ul>
+</section>
+<section id="fontes-e-ressalvas">
+<h2 id="fontes-e-ressalvas">Fontes e ressalvas</h2>
+<ul>
+<li>Documentação do Arduino (<code>analogRead</code>, <code>analogReference</code>) em docs.arduino.cc.</li>
+<li>Datasheet do ATmega328P (Microchip), capítulo do conversor analógico-digital.</li>
+<li>Manual do Fluke 107, tabela de exatidão.</li>
+<li><a href="https://ni.com/en-us/shop/model/usb-6001.html">Página do produto NI USB-6001</a>, consultada em 14 out 2026.</li>
+<li><a href="https://www.ni.com/en/support/downloads/drivers/download.ni-daq-mx.html">NI-DAQmx, página de download</a>, consultada em 15 out 2026.</li>
+</ul>
+<p>Dos documentos acima, só a página do NI USB-6001 foi consultada diretamente (14 out 2026); os demais não. Os valores acima (clock do ADC, 13 ciclos, recomendação de impedância, bandgap nominal, tempo de conversão) vêm do meu conhecimento e devem ser conferidos nas fontes antes de você tratá-los como definitivos. Os sketches não foram compilados nem testados em hardware.</p>
+</section>
+</main>
+
+<footer class="pagefoot">
+  <a href="../index.html">← Voltar à página principal</a>
+  <button class="theme" id="theme" type="button">Alternar tema</button>
+</footer>
+</div>
+<script>
+(function(){
+  document.getElementById("theme").addEventListener("click",function(){
+    var r=document.documentElement;
+    var dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+    r.setAttribute("data-theme",dark?"light":"dark");
+  });
+  [].slice.call(document.querySelectorAll(".doc pre")).forEach(function(pre){
+    var b=document.createElement("button");
+    b.type="button";b.className="copy";b.textContent="Copiar";
+    b.addEventListener("click",function(){
+      var t=pre.querySelector("code").innerText;
+      function ok(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar"},1500)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}
+    });
+    pre.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>

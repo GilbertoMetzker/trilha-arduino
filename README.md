@@ -19,10 +19,14 @@ Publicado com GitHub Pages: <https://gilbertometzker.github.io/trilha-arduino/>
 ## Estrutura
 
 ```
-index.html      página de orientação
-README.md       este arquivo
-inventario.md   material disponível e plano revisado
-modulos/        aulas e experimentos de cada módulo (modulo-01.md, ...)
+index.html           página de orientação
+estilo.css           estilo compartilhado por todas as páginas
+inventario.html      inventário e plano (página)
+inventario.md        o mesmo conteúdo em Markdown (fonte)
+modulos/             aulas e experimentos de cada módulo
+  modulo-01.html     página do módulo
+  modulo-01.md       fonte em Markdown
+README.md            este arquivo
 ```
 
 Pastas previstas, ainda não criadas:
@@ -39,6 +43,10 @@ notas/          anotações e medições
 - A coluna 2021 do comparativo é de memória e não foi verificada.
 - Node-RED, Home Assistant, MQTT, TinyML, testes e CI ainda não foram pesquisados; entram nos módulos 7 a 9.
 
-## Atualizar a página
+## Padrão de conteúdo
 
-Edite `index.html` e faça commit na `main`. O GitHub Pages republica em um ou dois minutos.
+Todo conteúdo novo (inventário, aulas, projetos) é entregue como **página HTML** no mesmo visual do `index.html`, usando o `estilo.css`. O Markdown correspondente fica ao lado, como fonte e para consulta. A página principal aponta para as páginas, e não para os `.md`.
+
+## Atualizar o site
+
+Envie os arquivos novos pelo GitHub (Add file, Upload files), mantendo o mesmo nome e a mesma pasta para substituir o antigo. Um módulo novo traz sempre dois arquivos (`.html` e `.md`) e, quando muda o estilo, o `estilo.css`. O GitHub Pages republica em um ou dois minutos.

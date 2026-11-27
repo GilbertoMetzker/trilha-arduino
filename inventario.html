@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Atualizado em 26 nov 2026 (placas conferidas por foto dos chips; UNO SMD retirada). Os itens foram identificados por fotos; o grau de confiança de cada linha está indicado. Dados marcados como &quot;consultado&quot; vêm das páginas listadas em Fontes.">
+<title>Inventário e plano personalizado · Trilha Arduino</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="index.html">← Trilha Arduino</a></p>
+<header class="top">
+  <div class="kicker">Inventário e plano</div>
+  <h1>Inventário e plano personalizado</h1>
+  <p class="lede">Atualizado em 26 nov 2026 (placas conferidas por foto dos chips; UNO SMD retirada). Os itens foram identificados <strong>por fotos</strong>; o grau de confiança de cada linha está indicado. Dados marcados como "consultado" vêm das páginas listadas em <em>Fontes</em>.</p>
+</header>
+
+<nav class="idx" aria-label="Seções desta página">
+  <a href="#placas-de-desenvolvimento">Placas de desenvolvimento</a>
+  <a href="#aquisicao-de-dados">Aquisição de dados</a>
+  <a href="#sensores-e-modulos">Sensores e módulos</a>
+  <a href="#interface-armazenamento-e-potencia">Interface, armazenamento e potênc…</a>
+  <a href="#shield-ethernet-w5500-robocore">Shield Ethernet W5500 (RoboCore)</a>
+  <a href="#instrumentos-de-bancada">Instrumentos de bancada</a>
+  <a href="#cuidados-registrados">Cuidados registrados</a>
+  <a href="#objetivos-do-projeto">Objetivos do projeto</a>
+  <a href="#plano-revisado-em-15-out-2026">Plano revisado em 15 out 2026</a>
+  <a href="#pendencias">Pendências</a>
+  <a href="#fontes">Fontes</a>
+</nav>
+
+<main class="doc">
+<section id="placas-de-desenvolvimento">
+<h2 id="placas-de-desenvolvimento">Placas de desenvolvimento</h2>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Identificação</th>
+<th>Confiança</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino UNO R3 nº 1</td>
+<td>ATmega328P-U (DIP, marcação <code>35473D</code>), cristal de 16 MHz, USB-B, ATmega16U2 como ponte USB</td>
+<td>alta</td>
+<td>Código do chip 2051 (provável ano e semana). Clone</td>
+</tr>
+<tr>
+<td>Arduino UNO R3 nº 2</td>
+<td>ATmega328P-U (DIP, marcação <code>35473D</code>), mesma base da nº 1, ponte USB ATmega16U2</td>
+<td>alta</td>
+<td>Código do chip 1918. Clone. Os dois ATmega16U2 (marcação <code>MEGA16U2 TH</code>) têm códigos 2120 e 1937</td>
+</tr>
+<tr>
+<td>ESP32</td>
+<td>DevKit com módulo ESP-WROOM-32, USB-serial CP2102, regulador AMS1117-3.3, micro-USB, botões EN e BOOT</td>
+<td>alta</td>
+<td>Lógica de 3,3 V</td>
+</tr>
+<tr>
+<td>ESP-01</td>
+<td>Módulo ESP8266 (AI-Thinker) com adaptador USB (CH340)</td>
+<td>alta</td>
+<td>Pads com solda acumulada e sem header visível; conferir curto antes de energizar</td>
+</tr>
+<tr>
+<td>Shield Ethernet</td>
+<td>RoboCore Ethernet W5500 (impresso na placa: "Shield Model Ethernet W5500", feito no Brasil)</td>
+<td>alta</td>
+<td>Ver <em>Shield Ethernet W5500</em> abaixo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Não há UNO R4 nem placa com CAN.</p>
+</section>
+<section id="aquisicao-de-dados">
+<h2 id="aquisicao-de-dados">Aquisição de dados</h2>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Identificação</th>
+<th>Confiança</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NI USB-6001</td>
+<td>Etiqueta: M/N USB-6001, P/N 154424C-03L, "AI/O ±10 V; DI 0–5 V"</td>
+<td>alta</td>
+<td>Consultado: 8 entradas analógicas (até 4 diferenciais), 14 bits, 20 kS/s, ±10 V; 2 saídas analógicas de ±10 V, 16 bits, 5 kS/s por canal; 13 linhas digitais de 5 V; 1 contador; alimentado pela USB; exatidão absoluta da entrada analógica de <strong>26 mV</strong>; a página não lista isolação. Driver recomendado: NI-DAQmx.</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="sensores-e-modulos">
+<h2 id="sensores-e-modulos">Sensores e módulos</h2>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Identificação</th>
+<th>Confiança</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conversor de termopar</td>
+<td>MAX6675 (módulo HW-550, dois exemplares), confirmado pelo texto do chip</td>
+<td>alta</td>
+<td>SPI somente leitura; resolução 0,25 °C; conversão de até ~220 ms (de memória, a conferir)</td>
+</tr>
+<tr>
+<td>Termopar</td>
+<td>Tipo K, ponta roscada</td>
+<td>alta</td>
+<td>Nota fiscal: "Termopar Tipo K 0 a 800 °C + módulo de leitura MAX6675". É a faixa anunciada pelo vendedor: os terminais de crimpagem e o módulo MAX6675 não suportam essa temperatura.</td>
+</tr>
+<tr>
+<td>DS18B20 à prova d'água</td>
+<td>4 sondas em tubo de aço inox, saída digital 1-Wire</td>
+<td>alta</td>
+<td>Consultado: de −55 a +125 °C, exatidão de ±0,5 °C entre −10 e +85 °C, resolução de 9 a 12 bits (12 bits: até 750 ms por conversão), alimentação de 3,0 a 5,5 V, pull-up externo de cerca de 5 kΩ (diagramas com 4,7 kΩ), código ROM de 64 bits único por sensor, vários no mesmo fio</td>
+</tr>
+<tr>
+<td>Sensor de corrente (alicate)</td>
+<td>SCT-013-000, 100 A : 50 mA (confirmado)</td>
+<td>alta</td>
+<td>Saída em corrente: exige resistor de carga e polarização em Vcc/2</td>
+</tr>
+<tr>
+<td>Módulos de corrente ACS712 (3)</td>
+<td>2 módulos <strong>ACS712ELC-05B</strong> (5 A) e 1 módulo <strong>ACS712ELC-30A</strong> (30 A), pela marcação dos chips nas fotos de 26 nov</td>
+<td>alta para os 05B, média para o 30A (marcação borrada)</td>
+<td>Sensibilidade típica: 185 mV/A (5 A) e 66 mV/A (30 A), de memória, a conferir no datasheet. Na bancada térmica (cerca de 0,36 A) o de 5 A dá algumas dezenas de mV; o de 30 A dá bem menos</td>
+</tr>
+<tr>
+<td>Acelerômetro analógico</td>
+<td>Provavelmente MMA7361 (pinos X, Y, Z, SL, GS, ST, OG)</td>
+<td>média</td>
+<td></td>
+</tr>
+<tr>
+<td>Acelerômetro digital</td>
+<td>ADXL345</td>
+<td>alta</td>
+<td>I2C ou SPI</td>
+</tr>
+<tr>
+<td>RTC</td>
+<td>DS3231 em placa ZS-042, com CR2032</td>
+<td>alta</td>
+<td>Ver cuidados</td>
+</tr>
+<tr>
+<td>Temperatura e umidade</td>
+<td>AM2302 (ASAIR), equivalente ao DHT22, em módulo de 3 pinos (<code>+</code>, <code>out</code>, <code>-</code>)</td>
+<td>alta</td>
+<td>Confirmado por foto em 26 nov. A nota fiscal lista um DHT11, mas ele foi doado e não faz mais parte do material. Pull-up do pino de dados no módulo: <strong>a conferir</strong></td>
+</tr>
+<tr>
+<td>Distância</td>
+<td>HC-SR04</td>
+<td>alta</td>
+<td></td>
+</tr>
+<tr>
+<td>Umidade do solo</td>
+<td>Sensor analógico Octopus</td>
+<td>média</td>
+<td></td>
+</tr>
+<tr>
+<td>Luz</td>
+<td>LDR</td>
+<td>média</td>
+<td></td>
+</tr>
+<tr>
+<td>Módulo KY de 3 pinos</td>
+<td>Sensor Hall linear (analógico), marcação <code>44E 402</code> no componente, da família do 49E. Não é DS18B20 (a marcação seria 18B20)</td>
+<td>média</td>
+<td>Saída esperada em torno de Vcc/2 sem campo, variando com um ímã. <strong>Confirmar medindo</strong> a saída com o Fluke, com e sem ímã, antes de usar. Ordem dos pinos: pela serigrafia da placa</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="interface-armazenamento-e-potencia">
+<h2 id="interface-armazenamento-e-potencia">Interface, armazenamento e potência</h2>
+<ul>
+<li>LCD 16×2 (HD44780), interface paralela, sem adaptador I2C visível.</li>
+<li>Módulo para cartão SD de tamanho grande e módulo micro-SD HW-125.</li>
+<li>Módulo de 2 relés 5 V (JQC-3FF, com optoacoplador) e módulo de 4 relés 5 V (SRD-05VDC; na foto aparece "10 A 30 VDC" impresso no relé).</li>
+<li><strong>4 resistores de potência de 330 Ω e 50 W.</strong> Na potência nominal correspondem a cerca de 128 V e 0,39 A (√(50 × 330)). A potência de 50 W normalmente só vale com dissipador (confirmar na folha de dados do fabricante).</li>
+<li>Mini fonte chaveada AC-DC isolada, provavelmente de 5 V (especificação a conferir).</li>
+<li>Protoboards de 830, 400 e 170 pontos (a de 170 é a vermelha), tira de pinos macho 1×40, trimpot vertical de 5 kΩ (contraste do LCD) e adaptador de bateria de 9 V para Arduino, segundo a nota fiscal.</li>
+<li>Jumpers, 40 unidades de cada tipo, em 20 cm (macho/macho, fêmea/fêmea, macho/fêmea) e em 10 cm (os mesmos três tipos), segundo a nota fiscal.</li>
+<li>Caixa organizadora com resistores, trimpots, capacitores, reguladores, LEDs, buzzers, alto-falante, chaves e potenciômetros.</li>
+</ul>
+</section>
+<section id="shield-ethernet-w5500-robocore">
+<h2 id="shield-ethernet-w5500-robocore">Shield Ethernet W5500 (RoboCore)</h2>
+<p>Consultado na página do fabricante:</p>
+<ul>
+<li>Controlador Wiznet W5500, TCP e UDP, até 8 sockets e 32 KB de buffer de recepção e transmissão. Cada shield tem um MAC único, impresso na etiqueta atrás do conector RJ45.</li>
+<li><strong>Tem slot para microSD</strong> (até 32 GB, cartão não incluído).</li>
+<li>Pinos no UNO R3: D4, D10, D11, D12 e D13. CS do W5500 no D10, CS do microSD no D4, INT no D3 e detecção de cartão no D2.</li>
+<li>W5500 e microSD <strong>compartilham o barramento SPI</strong>: só um pode estar ativo por vez.</li>
+<li>A RoboCore recomenda a biblioteca <code>Ethernet.h</code> do próprio Arduino em vez da biblioteca da RoboCore.</li>
+<li>Relatos na página: o shield não reconecta sozinho após queda de rede com a biblioteca nativa (há contorno em código), e um reset por watchdog do microcontrolador <strong>não</strong> reinicia o shield.</li>
+</ul>
+<h3 id="orcamento-de-pinos-do-uno-com-o-shield">Orçamento de pinos do UNO com o shield</h3>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Pinos</th>
+<th>Uso</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D0, D1</td>
+<td>UART (USB/serial)</td>
+</tr>
+<tr>
+<td>D2, D3</td>
+<td>Detecção de cartão e INT do shield</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>CS do microSD do shield</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>CS do W5500</td>
+</tr>
+<tr>
+<td>D11, D12, D13</td>
+<td>SPI (MOSI, MISO, SCK)</td>
+</tr>
+<tr>
+<td>D5 a D9</td>
+<td>Livres (5 pinos)</td>
+</tr>
+<tr>
+<td>A0 a A5</td>
+<td>Livres (A4 e A5 também são I2C)</td>
+</tr>
+</tbody>
+</table></div>
+<p>O LCD paralelo em 4 bits pede 6 linhas. Com o shield montado, ele disputa pinos com os relés, o CS do MAX6675 e o fio do DS18B20. Esse aperto é um dos motivos para estudar a migração para o ESP32.</p>
+</section>
+<section id="instrumentos-de-bancada">
+<h2 id="instrumentos-de-bancada">Instrumentos de bancada</h2>
+<ul>
+<li>Multímetro Fluke 107.</li>
+<li>Osciloscópio portátil de 2 canais, canais não isolados entre si.</li>
+<li>Fonte regulável de 0 a 30 V, 10 A.</li>
+<li>NI USB-6001 (aquisição de dados, ver acima), para uso em computador com Windows 10. <strong>Testado em 26 nov 2026:</strong> com o NI-DAQmx instalado no PC com Windows 10, o NI Device Monitor detectou o dispositivo como "NI USB-6001 Dev1". O Readme da versão não foi localizado (a instalação não o traz), então o suporte oficial ao Windows 10 nessa versão não foi confirmado por escrito; na prática, funciona.</li>
+<li>Ferro de solda e ferramentas de eletrônica.</li>
+<li>Não há analisador lógico. Um clone de 8 canais com PulseView é opcional a partir do Módulo 5.</li>
+</ul>
+</section>
+<section id="cuidados-registrados">
+<h2 id="cuidados-registrados">Cuidados registrados</h2>
+<ul>
+<li><strong>RTC ZS-042:</strong> a placa tem circuito de carga (diodo e resistor de cerca de 200 Ω) pensado para LIR2032. Com a CR2032, que não é recarregável, é um risco conhecido da comunidade. Não deixar o módulo ligado a 5 V com a CR2032 instalada até remover o caminho de carga. A confirmação em datasheet e esquemático ficou <strong>pendente</strong>.</li>
+<li><strong>Rede elétrica:</strong> relés, a fonte AC-DC, o ACS712 e o alicate lidam com tensão de rede. Nos primeiros módulos só se usa baixa tensão. Para corrente alternada, preferir o alicate. Garra de terra do osciloscópio só no terra do circuito, nunca em condutor da rede.</li>
+<li><strong>Resistores de 330 Ω / 50 W:</strong> em 220 V dissipariam cerca de 147 W, quase o triplo do nominal. Não ligar em tensão acima de ~128 V. Em operação ficam muito quentes: montar em dissipador e longe de material combustível.</li>
+<li><strong>SCT-013-000:</strong> como qualquer transformador de corrente, o secundário não deve ficar aberto com corrente no primário.</li>
+<li><strong>NI USB-6001:</strong> respeitar a faixa de entrada de ±10 V da etiqueta. Como a página não lista isolação, tratar o terra dele como ligado ao do computador.</li>
+<li><strong>Churrasqueira a carvão:</strong> só ao ar livre, por causa do monóxido de carbono. O eletrônico fica longe do calor, da fumaça e da gordura. O termopar não encosta nas brasas (as temperaturas ali podem passar da faixa de 800 °C anunciada), e os terminais de crimpagem e o módulo MAX6675 ficam fora da zona quente.</li>
+<li><strong>Baterias de íon-lítio:</strong> por ora, apenas medir tensão em vazio. Teste de descarga só em alcalinas, NiMH e CR2032, e sem curto-circuito.</li>
+</ul>
+</section>
+<section id="objetivos-do-projeto">
+<h2 id="objetivos-do-projeto">Objetivos do projeto</h2>
+<ul>
+<li>Usar os sensores que já existem.</li>
+<li>Registrador de temperatura e/ou corrente.</li>
+<li>Monitorar o ciclo de aquecimento de uma churrasqueira <strong>a carvão</strong>.</li>
+<li>Testador de pilhas.</li>
+</ul>
+</section>
+<section id="plano-revisado-em-15-out-2026">
+<h2 id="plano-revisado-em-15-out-2026">Plano revisado em 15 out 2026</h2>
+<div class="tblwrap"><table>
+<thead>
+<tr>
+<th>Módulos</th>
+<th>Entrega</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 e 2</td>
+<td>Testador de pilhas v1: tensão em vazio no ADC, saída em serial e LCD. ADC calibrado contra o Fluke 107 e a fonte. Opcional: segunda opinião com o NI USB-6001.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Timer de amostragem e interrupções. Com os dois UNOs, um gera o pulso e o outro responde, e o osciloscópio mede a latência. Comparação com o ESP32.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>MAX6675, DS18B20 (4 sondas), ACS712 de 5 A e SCT-013-000. Calibração do DS18B20 no ponto de gelo e em água fervente. O MAX6675 só lê a partir de 0 °C (de memória, a conferir), então o ponto de gelo fica na borda da faixa dele: conferi-lo em pontos mais quentes. Conferência cruzada de tensão com o Fluke e o NI USB-6001. O SCT-013-000 fica para uma carga CA doméstica, só depois das regras de segurança.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>SPI, I2C e UART entre os dois UNOs e no registrador. Orçamento de pinos com o shield e SPI compartilhado (W5500, microSD, MAX6675). CAN fica opcional.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Máquina de estados do registrador, leitura não bloqueante do DS18B20 e do MAX6675, e watchdog. Bancada térmica de 30 V com relé e controle liga-desliga.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>UNO R3 contra ESP32, CLI e VS Code.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>WiFi no ESP32 e Ethernet W5500 no UNO, MQTT e dashboards. Comparação das duas rotas.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Robustez de campo (reconexão de rede, reset do shield), OTA no ESP32. ESP-01 como experimento extra.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Registrador do ciclo de aquecimento da churrasqueira a carvão (temperatura em vários pontos, com relógio, cartão SD e display), validado antes na bancada térmica. Opcional mais tarde: ventoinha controlada pela temperatura.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="o-que-mudou-com-os-itens-novos">O que mudou com os itens novos</h3>
+<ul>
+<li><strong>Dois UNOs</strong> permitem experimentos de comunicação reais (um é o dispositivo, o outro é o analisador ou gerador), no lugar do CAN.</li>
+<li><strong>DS18B20</strong> dá vários pontos de temperatura num só fio e um caso concreto de código não bloqueante (conversão de até 750 ms em 12 bits). O limite de +125 °C não cobre a câmara de uma churrasqueira a carvão: ali o termopar tipo K continua sendo o sensor principal.</li>
+<li><strong>Bancada térmica de 30 V:</strong> quatro resistores de 330 Ω em paralelo (82,5 Ω) com 30 V dissipam cerca de 10,9 W (0,36 A). Cabe nos contatos de 10 A / 30 VDC do relé de 4 canais e serve para desenvolver o registrador sem mexer com a rede. Com esse nível de corrente, o ACS712 de 5 A dá um sinal pequeno (da ordem de 67 mV), o que ensina a escolher a faixa do sensor. O Fluke fica como referência de corrente.</li>
+<li><strong>NI USB-6001</strong> entra como segunda e terceira opinião de medição. Exatidão de 26 mV (consultada) mostra que resolução e exatidão são coisas diferentes.</li>
+<li><strong>Churrasqueira a carvão (resposta de 15 out):</strong> não há corrente elétrica a medir no equipamento. O registrador final mede temperatura, e a corrente fica na bancada térmica (ACS712 de 5 A e Fluke) e num experimento com carga CA. O SCT-013 deixa de ser peça central do projeto final.</li>
+<li><strong>Shield W5500</strong> vira a rota cabeada do Módulo 8, e o aperto de pinos com ele vira exercício de projeto.</li>
+</ul>
+</section>
+<section id="pendencias">
+<h2 id="pendencias">Pendências</h2>
+<ul>
+<li>Módulo KY (Hall <code>44E</code>): conferir com o Fluke e um ímã que a saída varia em torno de Vcc/2.</li>
+<li>Confirmar a marcação do módulo de 30 A (a foto está borrada).</li>
+<li>Sondas DS18B20: fios vermelho, preto e amarelo (foto de 26 nov). Convenção usual: vermelho = Vcc, preto = GND, amarelo = dados. <strong>Conferir antes de ligar</strong>, com a fonte em limite de corrente.</li>
+<li>Verificação do circuito de carga do ZS-042 em fontes primárias.</li>
+</ul>
+</section>
+<section id="fontes">
+<h2 id="fontes">Fontes</h2>
+<p>Consultadas em 14 e 15 out 2026:</p>
+<ul>
+<li><a href="https://ni.com/en-us/shop/model/usb-6001.html">NI USB-6001, página do produto</a></li>
+<li><a href="https://www.analog.com/media/en/technical-documentation/data-sheets/DS18B20.pdf">DS18B20, folha de dados (Analog Devices)</a></li>
+<li><a href="https://www.robocore.net/shields-arduino/arduino-shield-ethernet-w5500">Shield Ethernet W5500, página da RoboCore</a></li>
+<li><a href="https://www.ni.com/en/support/downloads/drivers/download.ni-daq-mx.html">NI-DAQmx, página de download</a>: versão mais recente listada em 15 out 2026 é a 2026 Q3; a página não informa as versões do Windows aceitas.</li>
+<li>Nota fiscal de compra (captura enviada por você em 15 out 2026).</li>
+</ul>
+<p>O que não tem fonte listada (por exemplo, o MAX6675, o ACS712 e o DS3231) vem do meu conhecimento e será conferido em datasheets quando o módulo correspondente começar.</p>
+</section>
+</main>
+
+<footer class="pagefoot">
+  <a href="index.html">← Voltar à página principal</a>
+  <button class="theme" id="theme" type="button">Alternar tema</button>
+</footer>
+</div>
+<script>
+(function(){
+  document.getElementById("theme").addEventListener("click",function(){
+    var r=document.documentElement;
+    var dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+    r.setAttribute("data-theme",dark?"light":"dark");
+  });
+  [].slice.call(document.querySelectorAll(".doc pre")).forEach(function(pre){
+    var b=document.createElement("button");
+    b.type="button";b.className="copy";b.textContent="Copiar";
+    b.addEventListener("click",function(){
+      var t=pre.querySelector("code").innerText;
+      function ok(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar"},1500)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){})}
+    });
+    pre.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
