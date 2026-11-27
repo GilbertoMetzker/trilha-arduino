@@ -382,6 +382,10 @@
     var dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
     r.setAttribute("data-theme",dark?"light":"dark");
   });
+  var nav=document.querySelector("nav.idx");
+  function navH(){document.documentElement.style.setProperty("--navh",(nav.offsetHeight+8)+"px")}
+  navH();addEventListener("resize",navH);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(navH);
   [].slice.call(document.querySelectorAll(".doc pre")).forEach(function(pre){
     var b=document.createElement("button");
     b.type="button";b.className="copy";b.textContent="Copiar";

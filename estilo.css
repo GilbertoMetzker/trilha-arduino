@@ -98,6 +98,11 @@ button.theme{font:500 12px/1 var(--f-mono);color:var(--muted);background:none;bo
 .pagefoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .pagefoot a{font:500 13px/1 var(--f-mono)}
 
-/* Índice das páginas de conteúdo: os botões quebram em várias linhas, todos visíveis, e a barra não gruda no topo. */
-nav.idx.multi{position:static;flex-wrap:wrap;overflow:visible}
+/* Índice das páginas de conteúdo: os botões quebram em várias linhas, todos visíveis, e a barra continua grudada no topo. */
+nav.idx.multi{flex-wrap:wrap;overflow:visible}
 nav.idx.multi a{flex:0 1 auto}
+html{scroll-padding-top:var(--navh,0px)}
+@media (max-width:600px){
+  nav.idx.multi{gap:4px;padding-block:6px}
+  nav.idx.multi a{font-size:12px;padding:6px 8px}
+}
